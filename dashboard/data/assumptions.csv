@@ -1,0 +1,6 @@
+name,value,n,note
+extra_7000_sev,0.01938,5574,"Severe event rate, first Nepal-side 7000–7999 m attempt (non-hired, 2000–2025)"
+extra_7000_death,0.00466,5574,"Death rate, same"
+extra_8000_sev,0.03206,10262,"Severe event rate, Nepal-side 8000 m attempt other than Everest (non-hired, 2000–2025)"
+extra_8000_death,0.01218,10262,"Death rate, same"
+cred_ate_sev,-0.00876,10490,"RQ1 DML: effect of the 7000 m credential on severe events (ATE, SE 0.0074, n.s.)"
