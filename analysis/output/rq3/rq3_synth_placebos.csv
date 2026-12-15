@@ -1,0 +1,91 @@
+outcome,donors,treated,placebo_unit,post_mean_gap,ratio
+share_prior_8k,all eight Nepal-side units,EVER_N,EVER_S,0.03838818022242467,2.72403825645059
+share_prior_8k,all eight Nepal-side units,EVER_N,MANA_S,-0.05540272336316315,2.04868510975071
+share_prior_8k,all eight Nepal-side units,EVER_N,HIML_S,-0.016652062933305657,1.3260504016884065
+share_prior_8k,all eight Nepal-side units,EVER_N,LHOT_S,-0.04506676934112561,1.0500582939325298
+share_prior_8k,all eight Nepal-side units,EVER_N,BARU_S,-0.05958134773526532,1.091466480730191
+share_prior_8k,all eight Nepal-side units,EVER_N,MAKA_S,0.21771193766962935,1.7379204407936264
+share_prior_8k,all eight Nepal-side units,EVER_N,DHA1_S,0.25417183465129656,1.5610278383391534
+share_prior_8k,all eight Nepal-side units,EVER_N,PUTH_S,-0.032619693127508155,1.713889343567911
+share_prior_8k,all eight Nepal-side units,CHOY_N,EVER_S,0.03838818022242467,2.72403825645059
+share_prior_8k,all eight Nepal-side units,CHOY_N,MANA_S,-0.05540272336316315,2.04868510975071
+share_prior_8k,all eight Nepal-side units,CHOY_N,HIML_S,-0.016652062933305657,1.3260504016884065
+share_prior_8k,all eight Nepal-side units,CHOY_N,LHOT_S,-0.04506676934112561,1.0500582939325298
+share_prior_8k,all eight Nepal-side units,CHOY_N,BARU_S,-0.05958134773526532,1.091466480730191
+share_prior_8k,all eight Nepal-side units,CHOY_N,MAKA_S,0.21771193766962935,1.7379204407936264
+share_prior_8k,all eight Nepal-side units,CHOY_N,DHA1_S,0.25417183465129656,1.5610278383391534
+share_prior_8k,all eight Nepal-side units,CHOY_N,PUTH_S,-0.032619693127508155,1.713889343567911
+share_prior_8k,without Everest south,EVER_N,MANA_S,-0.04943106007942799,1.4120779667411476
+share_prior_8k,without Everest south,EVER_N,HIML_S,-0.0018596299840214657,0.6561117898327578
+share_prior_8k,without Everest south,EVER_N,LHOT_S,-0.038544345134259916,0.9805987190752146
+share_prior_8k,without Everest south,EVER_N,BARU_S,-0.05910093054263428,1.0811885443976554
+share_prior_8k,without Everest south,EVER_N,MAKA_S,0.21754017955197963,1.7366740541864885
+share_prior_8k,without Everest south,EVER_N,DHA1_S,0.2541286303517154,1.5607640756484278
+share_prior_8k,without Everest south,EVER_N,PUTH_S,-0.033269105620081285,1.7353384469227913
+share_prior_8k,without Everest south,CHOY_N,MANA_S,-0.04943106007942799,1.4120779667411476
+share_prior_8k,without Everest south,CHOY_N,HIML_S,-0.0018596299840214657,0.6561117898327578
+share_prior_8k,without Everest south,CHOY_N,LHOT_S,-0.038544345134259916,0.9805987190752146
+share_prior_8k,without Everest south,CHOY_N,BARU_S,-0.05910093054263428,1.0811885443976554
+share_prior_8k,without Everest south,CHOY_N,MAKA_S,0.21754017955197963,1.7366740541864885
+share_prior_8k,without Everest south,CHOY_N,DHA1_S,0.2541286303517154,1.5607640756484278
+share_prior_8k,without Everest south,CHOY_N,PUTH_S,-0.033269105620081285,1.7353384469227913
+log_clients,all eight Nepal-side units,EVER_N,EVER_S,-0.30542258158236724,5.941406707498433
+log_clients,all eight Nepal-side units,EVER_N,MANA_S,0.21844737446905937,1.1864508782176977
+log_clients,all eight Nepal-side units,EVER_N,HIML_S,0.4674567117590391,1.5738795195355728
+log_clients,all eight Nepal-side units,EVER_N,LHOT_S,0.17874653526515316,1.6557236071710069
+log_clients,all eight Nepal-side units,EVER_N,BARU_S,0.1850177974570571,0.5915753837333888
+log_clients,all eight Nepal-side units,EVER_N,MAKA_S,0.6267908157197076,1.6418265088882793
+log_clients,all eight Nepal-side units,EVER_N,DHA1_S,-0.14047957752563506,0.23246421247588941
+log_clients,all eight Nepal-side units,EVER_N,PUTH_S,-0.553281681625587,2.083376160966931
+log_clients,all eight Nepal-side units,CHOY_N,EVER_S,-0.30542258158236724,5.941406707498433
+log_clients,all eight Nepal-side units,CHOY_N,MANA_S,0.21844737446905937,1.1864508782176977
+log_clients,all eight Nepal-side units,CHOY_N,HIML_S,0.4674567117590391,1.5738795195355728
+log_clients,all eight Nepal-side units,CHOY_N,LHOT_S,0.17874653526515316,1.6557236071710069
+log_clients,all eight Nepal-side units,CHOY_N,BARU_S,0.1850177974570571,0.5915753837333888
+log_clients,all eight Nepal-side units,CHOY_N,MAKA_S,0.6267908157197076,1.6418265088882793
+log_clients,all eight Nepal-side units,CHOY_N,DHA1_S,-0.14047957752563506,0.23246421247588941
+log_clients,all eight Nepal-side units,CHOY_N,PUTH_S,-0.553281681625587,2.083376160966931
+log_clients,without Everest south,EVER_N,MANA_S,0.1408944791520852,1.0570625971149077
+log_clients,without Everest south,EVER_N,HIML_S,0.371437717000366,1.4148385795790974
+log_clients,without Everest south,EVER_N,LHOT_S,-0.18250534566087823,1.4598256925926474
+log_clients,without Everest south,EVER_N,BARU_S,0.18532390410732516,0.5925328115611291
+log_clients,without Everest south,EVER_N,MAKA_S,0.5625808028260262,1.486387700340656
+log_clients,without Everest south,EVER_N,DHA1_S,-0.1404795771523185,0.2324642118642434
+log_clients,without Everest south,EVER_N,PUTH_S,-0.5532816831790035,2.0833761666024464
+log_clients,without Everest south,CHOY_N,MANA_S,0.1408944791520852,1.0570625971149077
+log_clients,without Everest south,CHOY_N,HIML_S,0.371437717000366,1.4148385795790974
+log_clients,without Everest south,CHOY_N,LHOT_S,-0.18250534566087823,1.4598256925926474
+log_clients,without Everest south,CHOY_N,BARU_S,0.18532390410732516,0.5925328115611291
+log_clients,without Everest south,CHOY_N,MAKA_S,0.5625808028260262,1.486387700340656
+log_clients,without Everest south,CHOY_N,DHA1_S,-0.1404795771523185,0.2324642118642434
+log_clients,without Everest south,CHOY_N,PUTH_S,-0.5532816831790035,2.0833761666024464
+summit_rate,all eight Nepal-side units,EVER_N,EVER_S,-0.0054774738651525295,0.06740472844495517
+summit_rate,all eight Nepal-side units,EVER_N,MANA_S,0.15866708449787703,1.416589842443565
+summit_rate,all eight Nepal-side units,EVER_N,HIML_S,-0.08296052253074387,1.9234865745970622
+summit_rate,all eight Nepal-side units,EVER_N,LHOT_S,-0.01932989615000695,0.925588869363446
+summit_rate,all eight Nepal-side units,EVER_N,BARU_S,-0.036662175047291384,3.9820086747958348
+summit_rate,all eight Nepal-side units,EVER_N,MAKA_S,0.03760358468495292,0.20771787127611108
+summit_rate,all eight Nepal-side units,EVER_N,DHA1_S,0.02292851240317259,2.9473091102286526
+summit_rate,all eight Nepal-side units,EVER_N,PUTH_S,-0.11030455513178943,1.3324445797401594
+summit_rate,all eight Nepal-side units,CHOY_N,EVER_S,-0.0054774738651525295,0.06740472844495517
+summit_rate,all eight Nepal-side units,CHOY_N,MANA_S,0.15866708449787703,1.416589842443565
+summit_rate,all eight Nepal-side units,CHOY_N,HIML_S,-0.08296052253074387,1.9234865745970622
+summit_rate,all eight Nepal-side units,CHOY_N,LHOT_S,-0.01932989615000695,0.925588869363446
+summit_rate,all eight Nepal-side units,CHOY_N,BARU_S,-0.036662175047291384,3.9820086747958348
+summit_rate,all eight Nepal-side units,CHOY_N,MAKA_S,0.03760358468495292,0.20771787127611108
+summit_rate,all eight Nepal-side units,CHOY_N,DHA1_S,0.02292851240317259,2.9473091102286526
+summit_rate,all eight Nepal-side units,CHOY_N,PUTH_S,-0.11030455513178943,1.3324445797401594
+summit_rate,without Everest south,EVER_N,MANA_S,0.1587780883097753,1.4171594873770545
+summit_rate,without Everest south,EVER_N,HIML_S,-0.07669926878242676,1.8991516620375173
+summit_rate,without Everest south,EVER_N,LHOT_S,0.03610001745331934,0.7304676681347434
+summit_rate,without Everest south,EVER_N,BARU_S,-0.03575502559264067,3.995880948047777
+summit_rate,without Everest south,EVER_N,MAKA_S,0.05752600832579536,0.3458312585666374
+summit_rate,without Everest south,EVER_N,DHA1_S,0.02292851255317621,2.947309100767158
+summit_rate,without Everest south,EVER_N,PUTH_S,-0.11234918929959092,1.3254662939537138
+summit_rate,without Everest south,CHOY_N,MANA_S,0.1587780883097753,1.4171594873770545
+summit_rate,without Everest south,CHOY_N,HIML_S,-0.07669926878242676,1.8991516620375173
+summit_rate,without Everest south,CHOY_N,LHOT_S,0.03610001745331934,0.7304676681347434
+summit_rate,without Everest south,CHOY_N,BARU_S,-0.03575502559264067,3.995880948047777
+summit_rate,without Everest south,CHOY_N,MAKA_S,0.05752600832579536,0.3458312585666374
+summit_rate,without Everest south,CHOY_N,DHA1_S,0.02292851255317621,2.947309100767158
+summit_rate,without Everest south,CHOY_N,PUTH_S,-0.11234918929959092,1.3254662939537138
