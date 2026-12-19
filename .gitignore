@@ -1,0 +1,2 @@
+analysis/output/*.parquet
+__pycache__/
