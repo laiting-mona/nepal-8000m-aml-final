@@ -3,7 +3,7 @@ Exclusion rules remove ineligible climbers, a share of whom return qualified; ma
 import numpy as np
 import pandas as pd
 
-from config import DASH, OUT, OUTCOMES, P_RETURN
+from config import DASH, OUT, SIM_OUTCOMES, P_RETURN
 
 SCENARIOS = {
     "S0 status quo": {},
@@ -32,7 +32,7 @@ def evaluate(df, a, min_h=0, basis="prior_np_m", mandates=(), target=None, p=P_R
 
     out = {"excluded": np.sum(excluded), "removed": gone.sum(), "share_removed": gone.mean(),
            "fees_lost_musd": (gone * df["fee_usd"]).sum() / 1e6}
-    for k in OUTCOMES:
+    for k in SIM_OUTCOMES:
         shifts = [(back, f"atu_cred_{k}")] + [(n, f"atu_{lever}_{k}") for lever, n in exposed.items()]
         out[k] = -(gone * df[k]).sum() + sum(n * a.loc[name, "value"] for n, name in shifts)
         out[f"{k}_se"] = np.sqrt(sum((n * a.loc[name, "se"]) ** 2 for n, name in shifts))

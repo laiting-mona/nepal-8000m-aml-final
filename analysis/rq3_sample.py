@@ -2,7 +2,7 @@
 Written to the dashboard data folder with eligibility heights, lever status, outcomes and permit fees."""
 import numpy as np
 
-from config import DASH, LEVERS, OUTCOMES
+from config import DASH, LEVERS, SIM_OUTCOMES
 from panel import load_members
 
 members = load_members()
@@ -19,6 +19,6 @@ everest["age60"] = (everest["age"] >= 60).astype(int)
 everest["fee_usd"] = np.where(everest["nepali"] == 1, 0, np.where(everest["season"] == 1, 15000, 7500))
 
 columns = ["year", "season", "novice", "age60", "prior_np_m", "prior_any_m", "prior_reach_m",
-           "hired_per_member", *LEVERS, *OUTCOMES, "death", "fee_usd"]
+           "hired_per_member", *LEVERS, *SIM_OUTCOMES, "death", "fee_usd"]
 DASH.mkdir(parents=True, exist_ok=True)
 everest[columns].to_csv(DASH / "everest_attempts_2016_2025.csv", index=False)

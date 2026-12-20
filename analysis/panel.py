@@ -25,6 +25,7 @@ def load_members():
 
     # Outcomes
     harm = m["_sev_event"] | m["DEATH"]
+    m["harm"] = harm.astype(int)
     m["harm_pre"] = (harm & ~m["MSUCCESS"]).astype(int)
     m["harm_post"] = (harm & m["MSUCCESS"]).astype(int)
     m["safe_summit"] = (m["MSUCCESS"] & ~harm).astype(int)
@@ -44,10 +45,17 @@ def load_members():
     m["team_size_log"] = np.log(m["_team_size_total"].clip(lower=1))
     m["crowd"] = m.groupby("cell")["cell"].transform("size")
     m["crowd_log"] = np.log(m["crowd"])
+    m["prior_8k_summits"] = m["_prior_8k_summit"]
+    m["prior_nearmiss"] = (m["_prior_nearmiss"] > 0).astype(int)
+    m["prior_led"] = (m["_prior_led"] > 0).astype(int)
+    m["leader_exps"] = m["_team_leader_prior_exps"]
+    m["team_age"] = m["_tm_mem_mean_age"]
+    m["team_first_timers"] = m["_tm_mem_share_first_timer"]
+    m["team_same_citizen"] = m["_tm_share_same_citizen"]
+    m["team_female"] = m["_tm_mem_share_female"]
 
     # Realised on the mountain
     m["o2_used"] = m["MO2CLIMB"].astype(int)
-    m["wx_precip"], m["wx_cloud"] = m["_wx_win_tp_mm"], m["_wx_win_tcc_mean"]
 
     # Levers
     o2 = m.groupby("expedition")["o2_used"]

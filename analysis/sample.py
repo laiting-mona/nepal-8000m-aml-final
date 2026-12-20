@@ -2,7 +2,7 @@
 Seasons ended by disaster are dropped and small trekking agencies are pooled."""
 import pandas as pd
 
-from config import CAT_CAUSAL, DROP_YEARS, FEATURE_SETS, GROUP, MIN_AGENCY, OUT, OUTCOMES, SAMPLE, YEARS
+from config import BINARY, CAT_CAUSAL, CONT, DROP_YEARS, GROUP, MIN_AGENCY, OUT, OUTCOMES, SAMPLE, YEARS
 from panel import load_members
 
 members = load_members()
@@ -21,7 +21,6 @@ sample = first[~first["year"].isin(DROP_YEARS)].dropna(subset=["age"]).copy()
 agency = sample["AGENCY"].str.strip()
 sample["agency"] = pd.factorize(agency.where(agency.map(agency.value_counts()) >= MIN_AGENCY, "other"))[0]
 
-cont, binary = FEATURE_SETS["full"]
-columns = ["_person_id", GROUP, *cont, *binary, *CAT_CAUSAL, *OUTCOMES]
+columns = ["_person_id", GROUP, *CONT, *BINARY, *CAT_CAUSAL, *OUTCOMES]
 OUT.mkdir(parents=True, exist_ok=True)
 sample[columns].to_parquet(SAMPLE, index=False)
