@@ -14,9 +14,9 @@
 <body>
 <div id="sim">
   <h1>Everest Permit Policy Simulator</h1>
-  <p>Nepal-side Everest attempts by non-hired climbers, spring and autumn 2016–2025:
+  <p>Status quo, Nepal side, non-hired climbers, 2016–2025:
     <span data-kpi="base.n" data-fmt="int">—</span> attempts,
-    <span data-kpi="base.harm_pre" data-fmt="int">—</span> harmed (death, injury or frostbite) without a summit,
+    <span data-kpi="base.harm_pre" data-fmt="int">—</span> harmed without a summit,
     <span data-kpi="base.harm_post" data-fmt="int">—</span> after a summit,
     <span data-kpi="base.safe_summit" data-fmt="int">—</span> safe summits.</p>
 
@@ -150,17 +150,19 @@
     const el = document.getElementById('curve');
     el.replaceChildren();
     const pts = d3.range(0, 21).map((i) => ({p: i / 20, net: evaluate(state, i / 20).net}));
-    const W = Math.max(280, Math.min(700, el.clientWidth || 600)), H = 240, m = {t: 10, r: 16, b: 40, l: 50};
+    const W = Math.max(280, Math.min(700, el.clientWidth || 600)), H = 260, m = {t: 10, r: 16, b: 44, l: 62};
     const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
     const y = d3.scaleLinear().domain(d3.extent([...pts.map((d) => d.net), -1, 1])).nice().range([H - m.b, m.t]);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('font-family', 'sans-serif')
       .attr('aria-label', 'Net change in harm against the share of excluded climbers who return');
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5, '.0%'));
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0))
       .attr('stroke', 'gray').attr('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('font-size', 12)
-      .text('Share who return');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12)
+      .text('Share of excluded climbers who return');
+    svg.append('text').attr('transform', `translate(14,${(m.t + H - m.b) / 2}) rotate(-90)`)
+      .attr('text-anchor', 'middle').attr('font-size', 12).text('Net harm (climbers, ten years)');
     svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', 'currentColor').attr('stroke-width', 1.5)
       .attr('d', d3.line().x((d) => x(d.p)).y((d) => y(d.net)));
     svg.append('circle').attr('cx', x(state.p)).attr('cy', y(evaluate(state, state.p).net)).attr('r', 4);
