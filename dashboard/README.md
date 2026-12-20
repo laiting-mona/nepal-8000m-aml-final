@@ -1,38 +1,29 @@
-# Everest permit rule simulator
+# Everest permit policy simulator
 
-Interactive page for RQ3: choose permit rules and the share of excluded climbers who come back; see exclusions, net severe events and deaths averted, the break-even return share, and summits and fees lost.
+Interactive page for RQ3. Set an experience rule (type the height in metres or drag the slider), choose what counts as experience, switch mandates on, pick the group the policy applies to, and read the change in harm, safe summits and permit fees against the status quo.
 
-Plain HTML and d3 7.9.0; all computation runs in the browser. Same algorithm as deferral simulation v2 in `analysis/README_rq3.md`:
-
-| Rule | Excluded | Averted if none return | Net if all return | Break-even |
-|---|---|---|---|---|
-| Bill (Nepal-side 7000 m) | 2,748 | 100 | −29.2 | 77% |
-| 7000 + 8000 | 2,783 | 100 | −63.4 | 61% |
-| 7000 + 2 × 8000 | 3,218 | 118 | −160.3 | 42% |
-| China-style (any 7,850 m) | 2,666 | 95 | −62.1 | 60% |
+Plain HTML and d3 7.9.0; all computation runs in the browser and mirrors `analysis/rq3_scenarios.py`.
 
 ## Run
 
-- GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`. URL: `https://laiting-mona.github.io/nepal-8000m-aml-final/dashboard/`
-- Locally: `python -m http.server` in this folder, then open `http://localhost:8000/` (opening the file directly blocks the CSV).
+- GitHub Pages: deployed from the `dashboard-static` branch. URL: `https://laiting-mona.github.io/nepal-8000m-aml-final/` (the root `index.html` forwards to `dashboard/`).
+- Locally: `python -m http.server` in this folder, then open `http://localhost:8000/`.
+
+`demo.mp4` is a 45-second walkthrough of the page (captions in Chinese).
 
 ## Data
 
-`data/everest_attempts_2016_2025.csv`: one row per Nepal-side Everest attempt, spring and autumn 2016–2025, non-hired climbers (3,673 rows).
+`data/everest_attempts_2016_2025.csv` (from `analysis/rq3_sample.py`): one row per Nepal-side Everest attempt by a non-hired climber, spring and autumn 2016–2025.
 
 | Column | Meaning |
 |---|---|
-| `year`, `season` | Year, spring or autumn |
-| `nepali` | 1 = Nepali citizen |
-| `cred_np` | 1 = prior Nepal-side summit of 7,000 m or more |
-| `prior_max_m` | Highest prior summit, any peak in the database (0 = none) |
-| `prior_max_np_m` | Same, Nepal-side only |
-| `prior_8k` | Prior 8000 m summits |
-| `prior_highpt_m` | Highest point reached before, summit or not |
-| `hired_per_member` | Team's hired staff per member (blank = unknown; fails the staffing rule) |
-| `team_size` | Team size |
-| `leader_led` | Expeditions the leader led before |
-| `summit`, `sev`, `death` | Summited; severe event (death, injury or frostbite); died |
-| `fee_usd` | Permit fee at rates from Sep 2025 (US$15,000 spring, 7,500 autumn; Nepalis 0) |
+| `year`, `season` | Year; 1 = spring, 3 = autumn |
+| `novice`, `age60` | Target groups: never above 7,000 m; aged 60 or over |
+| `prior_np_m`, `prior_any_m` | Highest prior summit: Nepal side; any peak in the database (0 = none) |
+| `prior_reach_m` | Highest point reached before this attempt |
+| `hired_per_member` | Hired staff per member |
+| `cred`, `o2_plan`, `staff`, `guide_8k` | Lever status (1 = already meets it) |
+| `harm_pre`, `harm_post`, `safe_summit`, `death` | Outcomes |
+| `fee_usd` | Permit fee |
 
-`data/assumptions.csv`: event rates for the extra climbs and the RQ1 credential effect.
+`data/assumptions.csv` (from `analysis/rq3_assumptions.py`): harm rates on qualifying climbs and the RQ2 effect of each lever on the untreated (`atu_<lever>_<outcome>`), with standard errors.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Everest permit rule simulator</title>
+<title>Everest permit policy simulator</title>
 <style>
   h1 { font-size: 2em; font-weight: 700; }
   h2 { font-size: 1.4em; font-weight: 700; }
@@ -13,59 +13,67 @@
 </head>
 <body>
 <div id="sim">
-  <h1>Everest Permit Rule Simulator</h1>
-  <p>Nepal-side Everest attempts, spring and autumn 2016–2025 (non-hired climbers): <span data-kpi="base.n" data-fmt="int">—</span> attempts, <span data-kpi="base.sev" data-fmt="int">—</span> severe events (death, injury or frostbite), <span data-kpi="base.death" data-fmt="int">—</span> deaths.</p>
+  <h1>Everest Permit Policy Simulator</h1>
+  <p>Nepal-side Everest attempts by non-hired climbers, spring and autumn 2016–2025:
+    <span data-kpi="base.n" data-fmt="int">—</span> attempts,
+    <span data-kpi="base.harm_pre" data-fmt="int">—</span> harmed (death, injury or frostbite) without a summit,
+    <span data-kpi="base.harm_post" data-fmt="int">—</span> after a summit,
+    <span data-kpi="base.safe_summit" data-fmt="int">—</span> safe summits.</p>
 
-  <h2>Rules</h2>
-  <p>A climber is excluded if they fail any checked rule.</p>
-  <p><label><input type="checkbox" data-param="h_on"> Prior summit of at least</label>
-    <input type="range" data-param="min_h" min="6000" max="8500" step="50" aria-label="Minimum prior summit height">
-    <output data-out="min_h">—</output></p>
-  <p><label><input type="checkbox" data-param="np_only"> Nepal-side summits only (as in the bill)</label></p>
-  <p><label><input type="checkbox" data-param="k8_on"> Prior 8000 m summits, at least</label>
-    <input type="range" data-param="min_8k" min="1" max="3" step="1" aria-label="Minimum prior 8000 m summits">
-    <output data-out="min_8k">—</output></p>
-  <p><label><input type="checkbox" data-param="hr_on"> Hired staff per member, at least</label>
-    <input type="range" data-param="min_hr" min="0.25" max="2" step="0.25" aria-label="Minimum hired staff per member">
-    <output data-out="min_hr">—</output></p>
-  <p><label><input type="checkbox" data-param="led_on"> Leader's prior expeditions led, at least</label>
-    <input type="range" data-param="min_led" min="1" max="10" step="1" aria-label="Minimum expeditions led">
-    <output data-out="min_led">—</output></p>
-  <p><label><input type="checkbox" data-param="tree"> Policy tree: exclude teams of 13 or fewer whose prior high point is below 8,138 m</label></p>
-  <p><label><input type="checkbox" data-param="exempt"> Exempt Nepali climbers</label></p>
-  <p><label for="p-p">Share of excluded climbers who come back</label>
-    <input type="range" id="p-p" data-param="p" min="0" max="1" step="0.05">
-    <output data-out="p">—</output></p>
+  <h2>Experience rule</h2>
+  <p><label><input type="checkbox" data-param="rule"> Require prior experience of at least</label>
+    <input type="number" data-param="min_h" min="6000" max="8848" step="1" aria-label="Minimum height in metres"> m
+    <input type="range" data-param="min_h" min="6000" max="8848" step="50" aria-label="Minimum height slider"></p>
+  <p><label>Counted as
+    <select data-param="basis">
+      <option value="prior_np_m">a summit on the Nepal side (as in the bill)</option>
+      <option value="prior_any_m">a summit on any recorded peak</option>
+      <option value="prior_reach_m">the highest point reached</option>
+    </select></label></p>
+  <p><label>Share of excluded climbers who qualify and return
+    <input type="number" data-param="p" min="0" max="1" step="0.05" aria-label="Return share"></label>
+    <input type="range" data-param="p" min="0" max="1" step="0.05" aria-label="Return share slider"></p>
 
-  <h2>Results</h2>
+  <h2>Mandates</h2>
+  <p><label><input type="checkbox" data-param="o2_plan"> Expedition plans to climb on oxygen</label></p>
+  <p><label><input type="checkbox" data-param="staff"> At least one hired staff per member</label></p>
+  <p><label><input type="checkbox" data-param="guide_8k"> Three in four hired staff have summited an 8000 m peak</label></p>
+
+  <h2>Who the policy applies to</h2>
+  <p><select data-param="target" aria-label="Target group">
+      <option value="">All climbers</option>
+      <option value="novice">Novices (never above 7,000 m)</option>
+      <option value="age60">Age 60 and over</option>
+    </select></p>
+
+  <h2>Change against the status quo</h2>
   <table id="res" border="1" cellpadding="4">
-    <tr><th scope="row">Attempts excluded</th><td data-kpi="sim.excluded" data-fmt="int">—</td></tr>
-    <tr><th scope="row">Share excluded</th><td data-kpi="sim.share" data-fmt="pct">—</td></tr>
-    <tr><th scope="row">Severe events among the excluded</th><td data-kpi="sim.sev_averted_none" data-fmt="int">—</td></tr>
-    <tr><th scope="row">Net severe events averted</th><td data-kpi="sim.net_sev" data-fmt="s1">—</td></tr>
-    <tr><th scope="row">Net deaths averted</th><td data-kpi="sim.net_death" data-fmt="s1">—</td></tr>
-    <tr><th scope="row">Break-even return share</th><td data-kpi="sim.breakeven_p" data-fmt="pct">—</td></tr>
-    <tr><th scope="row">Severe events per 1,000 excluded</th><td data-kpi="sim.sev_per_1000" data-fmt="1">—</td></tr>
-    <tr><th scope="row">Same, random exclusion</th><td data-kpi="sim.random_per_1000" data-fmt="1">—</td></tr>
-    <tr><th scope="row">Everest summits lost</th><td data-kpi="sim.summits_lost" data-fmt="int">—</td></tr>
-    <tr><th scope="row">Permit fees lost (US$ M)</th><td data-kpi="sim.fees_lost_musd" data-fmt="1">—</td></tr>
-    <tr><th scope="row">Extra 7000 m climbs by returners</th><td data-kpi="sim.extra_7000_climbs" data-fmt="int">—</td></tr>
-    <tr><th scope="row">Extra 8000 m climbs by returners</th><td data-kpi="sim.extra_8000_climbs" data-fmt="int">—</td></tr>
+    <tr><th scope="row">Attempts excluded by the rule</th><td data-kpi="sim.excluded" data-fmt="int">—</td></tr>
+    <tr><th scope="row">Attempts removed, net of returners</th><td data-kpi="sim.removed" data-fmt="int">—</td></tr>
+    <tr><th scope="row">Share removed</th><td data-kpi="sim.share" data-fmt="pct">—</td></tr>
+    <tr><th scope="row">Harm without a summit</th><td data-kpi="sim.harm_pre" data-fmt="pm">—</td></tr>
+    <tr><th scope="row">Harm after a summit</th><td data-kpi="sim.harm_post" data-fmt="pm">—</td></tr>
+    <tr><th scope="row">Safe summits</th><td data-kpi="sim.safe_summit" data-fmt="pm">—</td></tr>
+    <tr><th scope="row">Harm on the climbs returners add</th><td data-kpi="sim.displaced" data-fmt="s1">—</td></tr>
+    <tr><th scope="row">Net harm</th><td data-kpi="sim.net" data-fmt="s1">—</td></tr>
+    <tr><th scope="row">Permit fees lost (US$ M)</th><td data-kpi="sim.fees" data-fmt="1">—</td></tr>
   </table>
+  <p>Counts over the ten years; ± is one standard error carried from the effect estimates.</p>
 
-  <h2>Net severe events averted by return share</h2>
+  <h2>Net harm by return share</h2>
   <div id="curve"></div>
 
   <h2>Assumptions</h2>
   <ul>
-    <li>Excluded climbers who do not come back avert their observed events, summits and fees.</li>
-    <li>Returners first climb what the rule requires, at the rates below. A height threshold of 7,500 m or more requires an 8000 m peak; one Nepal-side 8000 m summit also satisfies 7000 m.</li>
-    <li>On Everest, returners under height or 8000 m rules get the RQ1 credential effect; other rules leave their risk unchanged.</li>
+    <li>Harm is death, injury or frostbite. Excluded climbers who do not return take their observed outcomes with them.</li>
+    <li>Returners first climb what the rule requires (an 8000 m peak for thresholds of 7,500 m or more) at the harm rates below, then carry the credential effect on Everest.</li>
+    <li>A mandate shifts climbers who do not already meet it by the estimated effect on the untreated (ATU). Effects add up across levers.</li>
     <li>The Himalayan Database covers Nepal and its border peaks only, so experience elsewhere is missed and exclusion is overstated.</li>
-    <li>Fees: US$15,000 spring, 7,500 autumn (from Sep 2025); Nepalis pay none.</li>
+    <li>Fees: US$15,000 in spring, 7,500 in autumn; Nepalis pay none.</li>
   </ul>
+  <p>Estimates are fixed; “Used now” marks those the current settings draw on.</p>
   <table id="atable" border="1" cellpadding="4">
-    <thead><tr><th>Parameter</th><th>Value</th><th>n</th></tr></thead>
+    <thead><tr><th>Parameter</th><th>Value</th><th>SE</th><th>n</th><th>Used now</th></tr></thead>
     <tbody></tbody>
   </table>
   <p>Data: The Himalayan Database. Settings are saved in the URL.</p>
@@ -75,168 +83,145 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 (function () {
-  const num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  const OUTCOMES = ['harm_pre', 'harm_post', 'safe_summit'];
+  const MANDATES = ['o2_plan', 'staff', 'guide_8k'];
+  const DEFAULTS = {rule: true, min_h: 7000, basis: 'prior_np_m', p: 0.5, o2_plan: false, staff: false,
+                    guide_8k: false, target: ''};
+  let state = {...DEFAULTS}, ROWS = [], A = {}, BASE = null, typing = null;
 
-  // One rule, every attempt: who is excluded, what that averts and what the extra climbs cost.
-  function evaluate(rows, a, q) {
-    const ate = -num(a.cred_ate_sev), s7 = num(a.extra_7000_sev), d7r = num(a.extra_7000_death),
-          s8 = num(a.extra_8000_sev), d8r = num(a.extra_8000_death);
-    const p = +q.p || 0, minK = q.k8_on ? q.min_8k : 0;
-    let n = 0, tsev = 0, ex = 0, sev = 0, death = 0, summ = 0, fee = 0, credEx = 0, c7 = 0, c8 = 0;
-    for (const r of rows) {
-      n++; tsev += r.sev;
-      if (q.exempt && r.nepali) continue;
-      const h = q.np_only ? r.prior_max_np_m : r.prior_max_m;
-      const failH = q.h_on && h < q.min_h;
-      const need8 = Math.max(0, minK - r.prior_8k);
-      const failHr = q.hr_on && !(r.hired_per_member >= q.min_hr);
-      const failL = q.led_on && r.leader_led < q.min_led;
-      const failT = q.tree && r.team_size <= 13 && r.prior_highpt_m <= 8137;
-      if (!(failH || need8 > 0 || failHr || failL || failT)) continue;
-      ex++; sev += r.sev; death += r.death; summ += r.summit; fee += r.fee_usd;
-      if (failH || need8 > 0) {
-        credEx++;
-        const e8 = Math.max(need8, failH && q.min_h >= 7500 ? 1 : 0);
-        c8 += e8;
-        if (failH && e8 === 0) c7 += 1;
-      }
+  // Expected change in each outcome count under the chosen policy, for return share p.
+  function evaluate(q, p) {
+    const minH = q.rule ? q.min_h : 0;
+    const levers = MANDATES.filter((k) => q[k]);
+    const observed = {}, exposed = {};
+    let gone = 0, back = 0, fees = 0, nExcluded = 0;
+    for (const r of ROWS) {
+      const target = q.target ? r[q.target] : 1;
+      const excluded = (r[q.basis] < minH ? 1 : 0) * target;
+      const g = excluded * (1 - p);
+      gone += g; back += excluded * p; fees += g * r.fee_usd; nExcluded += excluded;
+      for (const k of OUTCOMES) observed[k] = (observed[k] || 0) + g * r[k];
+      for (const l of levers) exposed[l] = (exposed[l] || 0) + (1 - g) * (1 - r[l]) * target;
     }
-    const dispS = c7 * s7 + c8 * s8, dispD = c7 * d7r + c8 * d8r, ret = ate * credEx - dispS;
-    const net = (pp) => (1 - pp) * sev + pp * ret;
-    return {
-      excluded: ex, share: n ? ex / n : 0, sev_averted_none: sev,
-      net_sev: net(p), net_death: (1 - p) * death - p * dispD,
-      summits_lost: (1 - p) * summ, fees_lost_musd: (1 - p) * fee / 1e6,
-      sev_per_1000: ex ? 1000 * sev / ex : 0, random_per_1000: n ? 1000 * tsev / n : 0,
-      extra_7000_climbs: c7, extra_8000_climbs: c8,
-      breakeven_p: ret < 0 && sev > 0 ? sev / (sev - ret) : null,
-      net_at: net,
-    };
+    const out = {excluded: nExcluded, removed: gone, share: gone / ROWS.length, fees: fees / 1e6};
+    for (const k of OUTCOMES) {
+      const shifts = [[back, `atu_cred_${k}`], ...levers.map((l) => [exposed[l], `atu_${l}_${k}`])];
+      out[k] = {value: -observed[k] + d3.sum(shifts, ([n, name]) => n * A[name].value),
+                se: Math.sqrt(d3.sum(shifts, ([n, name]) => (n * A[name].se) ** 2))};
+    }
+    out.displaced = back * A[minH >= 7500 ? 'harm_8000' : 'harm_7000'].value;
+    out.net = out.harm_pre.value + out.harm_post.value + out.displaced;
+    return out;
   }
 
-  const DEFAULTS = {h_on: true, np_only: true, min_h: 7000, k8_on: false, min_8k: 1, hr_on: false, min_hr: 1,
-                    led_on: false, min_led: 3, tree: false, exempt: false, p: 0};
-  const BOOL = ['h_on', 'np_only', 'k8_on', 'hr_on', 'led_on', 'tree', 'exempt'];
-  let state = {...DEFAULTS};
+  const fmt = (v, f) => {
+    if (f === 'pm') return d3.format('+,.1f')(v.value) + ' ± ' + d3.format(',.1f')(v.se);
+    if (f === 'pct') return d3.format('.0%')(v);
+    if (f === 'int') return d3.format(',.0f')(v);
+    if (f === 's1') return d3.format('+,.1f')(v);
+    return d3.format(',.1f')(v);
+  };
 
   function readHash() {
-    const s = {...DEFAULTS};
-    const h = new URLSearchParams(location.hash.replace(/^#/, ''));
-    for (const k of Object.keys(DEFAULTS)) {
+    const s = {...DEFAULTS}, h = new URLSearchParams(location.hash.slice(1));
+    for (const [k, d] of Object.entries(DEFAULTS)) {
       if (!h.has(k)) continue;
       const v = h.get(k);
-      if (BOOL.includes(k)) s[k] = v === '1';
-      else if (Number.isFinite(+v)) s[k] = +v;
+      s[k] = typeof d === 'boolean' ? v === '1' : typeof d === 'number' ? +v : v;
     }
     return s;
   }
   function writeHash() {
     const h = new URLSearchParams();
-    for (const k of Object.keys(DEFAULTS)) h.set(k, BOOL.includes(k) ? (state[k] ? '1' : '0') : String(state[k]));
+    for (const [k, v] of Object.entries(state)) h.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
     history.replaceState(null, '', '#' + h.toString());
   }
 
-  const fmt = (v, f) => {
-    if (v === null || v === undefined || Number.isNaN(+v)) return 'never';
-    const x = +v;
-    if (f === 'pct') return d3.format('.0%')(x);
-    if (f === 'int') return d3.format(',.0f')(x);
-    if (f === 's1') return (x > 0 ? '+' : '') + d3.format(',.1f')(x);
-    if (f === '1') return d3.format(',.1f')(x);
-    return String(x);
-  };
-  const OUTF = {min_h: (v) => d3.format(',')(v) + ' m', min_8k: (v) => String(v), min_hr: (v) => d3.format('.2f')(v),
-                min_led: (v) => String(v), p: (v) => d3.format('.0%')(v)};
-  const GATE = {min_h: 'h_on', np_only: 'h_on', min_8k: 'k8_on', min_hr: 'hr_on', min_led: 'led_on'};
-
-  let ROWS = [], A = {}, BASE = null;
-
   function syncControls() {
-    document.querySelectorAll('#sim input[data-param]').forEach((el) => {
+    document.querySelectorAll('#sim [data-param]').forEach((el) => {
       const k = el.dataset.param;
-      if (el.type === 'checkbox') el.checked = !!state[k]; else el.value = state[k];
-      if (GATE[k]) el.disabled = !state[GATE[k]];
-    });
-    document.querySelectorAll('#sim output[data-out]').forEach((el) => {
-      const k = el.dataset.out; el.textContent = OUTF[k] ? OUTF[k](state[k]) : String(state[k]);
+      if (el.type === 'checkbox') el.checked = state[k];
+      else if (el !== typing) el.value = state[k];
+      if (k === 'min_h' || k === 'basis') el.disabled = !state.rule;
     });
   }
 
-  function drawCurve(net) {
+  function drawCurve() {
     const el = document.getElementById('curve');
     el.replaceChildren();
-    const rows = d3.range(0, 21).map((i) => ({p: i / 20, net_sev: net(i / 20)}));
+    const pts = d3.range(0, 21).map((i) => ({p: i / 20, net: evaluate(state, i / 20).net}));
     const W = Math.max(280, Math.min(700, el.clientWidth || 600)), H = 240, m = {t: 10, r: 16, b: 40, l: 50};
     const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
-    const ext = d3.extent([...rows.map((r) => r.net_sev), 0]);
-    const y = d3.scaleLinear().domain(ext[0] === ext[1] ? [ext[0] - 1, ext[1] + 1] : ext).nice().range([H - m.b, m.t]);
+    const y = d3.scaleLinear().domain(d3.extent([...pts.map((d) => d.net), -1, 1])).nice().range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-      .attr('aria-label', 'Net severe events averted against the share of excluded climbers who come back');
-    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 5 : 10).tickFormat(d3.format('.0%')));
+      .attr('aria-label', 'Net change in harm against the share of excluded climbers who return');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5, '.0%'));
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'gray').attr('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'currentColor').text('Share who come back');
-    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', 'currentColor').attr('stroke-width', 1.5)
-      .attr('d', d3.line().x((r) => x(r.p)).y((r) => y(r.net_sev)));
-    svg.append('circle').attr('cx', x(state.p)).attr('cy', y(net(state.p))).attr('r', 4).attr('fill', 'currentColor');
-    const tip = document.createElement('div');
-    tip.hidden = true; tip.style.position = 'absolute'; tip.style.background = 'Canvas'; tip.style.border = '1px solid gray';
-    tip.style.padding = '2px 6px'; tip.style.pointerEvents = 'none'; tip.style.whiteSpace = 'nowrap';
-    el.style.position = 'relative'; el.appendChild(tip);
-    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
-      .on('pointermove', (ev) => {
-        const pv = Math.max(0, Math.min(1, x.invert(d3.pointer(ev)[0])));
-        const r = rows.reduce((b, c) => (Math.abs(c.p - pv) < Math.abs(b.p - pv) ? c : b), rows[0]);
-        tip.hidden = false;
-        tip.textContent = `${d3.format('.0%')(r.p)} back: ${d3.format('+,.1f')(r.net_sev)}`;
-        tip.style.left = Math.min(x(r.p) + 8, W - 150) + 'px'; tip.style.top = Math.max(0, y(r.net_sev) - 28) + 'px';
-      })
-      .on('pointerleave', () => { tip.hidden = true; });
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0))
+      .attr('stroke', 'gray').attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('font-size', 12)
+      .text('Share who return');
+    svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', 'currentColor').attr('stroke-width', 1.5)
+      .attr('d', d3.line().x((d) => x(d.p)).y((d) => y(d.net)));
+    svg.append('circle').attr('cx', x(state.p)).attr('cy', y(evaluate(state, state.p).net)).attr('r', 4);
+  }
+
+  // Whether the current settings draw on an assumption.
+  function used(name) {
+    const returners = state.rule && state.p > 0;
+    if (name.startsWith('harm_')) return returners && (name === 'harm_8000') === (state.min_h >= 7500);
+    if (name.startsWith('atu_cred_')) return returners;
+    return MANDATES.some((l) => state[l] && name.startsWith(`atu_${l}_`));
   }
 
   function render() {
     syncControls();
-    const sim = evaluate(ROWS, A, state);
-    const src = {base: BASE, sim};
+    const src = {base: BASE, sim: evaluate(state, state.p)};
     document.querySelectorAll('[data-kpi]').forEach((el) => {
       const [s, f] = el.dataset.kpi.split('.');
-      el.textContent = src[s] ? fmt(src[s][f], el.dataset.fmt) : '—';
+      el.textContent = fmt(src[s][f], el.dataset.fmt);
     });
-    drawCurve(sim.net_at);
+    document.querySelectorAll('#atable tbody tr').forEach((tr) => {
+      tr.lastChild.textContent = used(tr.dataset.name) ? 'yes' : '';
+    });
+    drawCurve();
     writeHash();
   }
 
-  document.querySelectorAll('#sim input[data-param]').forEach((el) => {
-    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
-      state[el.dataset.param] = el.type === 'checkbox' ? el.checked : Number(el.value);
+  // Controls sharing a parameter follow each other; a number field keeps its text until the edit is committed.
+  document.querySelectorAll('#sim [data-param]').forEach((el) => {
+    const k = el.dataset.param;
+    const set = () => {
+      state[k] = el.type === 'checkbox' ? el.checked
+        : typeof DEFAULTS[k] === 'number' ? Math.min(+el.max, Math.max(+el.min, +el.value)) : el.value;
       if (ROWS.length) render();
-    });
+    };
+    el.addEventListener('input', () => { typing = el.type === 'number' ? el : null; set(); typing = null; });
+    el.addEventListener('change', set);
   });
   window.addEventListener('hashchange', () => { state = readHash(); if (ROWS.length) render(); });
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => ROWS.length && render(), 150); });
+  window.addEventListener('resize', () => ROWS.length && drawCurve());
 
   state = readHash();
-  syncControls();
-  Promise.all([d3.csv('data/everest_attempts_2016_2025.csv'), d3.csv('data/assumptions.csv')]).then(([att, asm]) => {
-    ROWS = att.map((r) => ({
-      nepali: num(r.nepali), prior_max_m: num(r.prior_max_m), prior_max_np_m: num(r.prior_max_np_m),
-      prior_8k: num(r.prior_8k), prior_highpt_m: num(r.prior_highpt_m), hired_per_member: num(r.hired_per_member),
-      team_size: num(r.team_size), leader_led: num(r.leader_led), summit: num(r.summit), sev: num(r.sev),
-      death: num(r.death), fee_usd: num(r.fee_usd)}));
-    A = {}; for (const r of asm) A[r.name] = r.value;
-    BASE = {n: ROWS.length, sev: d3.sum(ROWS, (r) => r.sev), death: d3.sum(ROWS, (r) => r.death)};
-    const tb = document.querySelector('#atable tbody');
-    for (const r of asm) {
-      const tr = document.createElement('tr');
-      for (const v of [r.note, r.value, d3.format(',')(+r.n)]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
-      tb.appendChild(tr);
-    }
-    render();
-  }).catch((e) => {
-    const p = document.getElementById('err');
-    p.hidden = false;
-    p.textContent = 'Could not load data (' + e + '). Serve this folder over HTTP, e.g. python -m http.server.';
-  });
+  Promise.all([d3.csv('data/everest_attempts_2016_2025.csv', d3.autoType), d3.csv('data/assumptions.csv', d3.autoType)])
+    .then(([attempts, assumptions]) => {
+      ROWS = attempts;
+      A = Object.fromEntries(assumptions.map((r) => [r.name, r]));
+      BASE = {n: ROWS.length, ...Object.fromEntries(OUTCOMES.map((k) => [k, d3.sum(ROWS, (r) => r[k])]))};
+      const body = d3.select('#atable tbody');
+      for (const r of assumptions) {
+        const tr = body.append('tr').attr('data-name', r.name);
+        tr.append('td').text(r.name);
+        for (const v of [d3.format('+.4f')(r.value), r.se == null ? '' : d3.format('.4f')(r.se), d3.format(',')(r.n), ''])
+          tr.append('td').text(v);
+      }
+      render();
+    })
+    .catch((e) => {
+      const p = document.getElementById('err');
+      p.hidden = false;
+      p.textContent = 'Could not load data (' + e + '). Serve this folder over HTTP, e.g. python -m http.server.';
+    });
 })();
 </script>
 </body>
