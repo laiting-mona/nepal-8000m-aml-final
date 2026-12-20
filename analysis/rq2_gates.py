@@ -1,5 +1,5 @@
 """Group average treatment effects (GATE) of the oxygen-plan and staffing levers from the DML scores.
-Groups are prespecified (novice, age 60+, Everest) plus k-means clusters of pre-climb covariates."""
+Groups are prespecified (novice, age 60+) plus k-means clusters of pre-climb covariates."""
 import doubleml as dml
 import numpy as np
 import pandas as pd
@@ -21,7 +21,6 @@ df.groupby(cluster)[PROFILE].mean().assign(n=np.bincount(cluster)).rename_axis("
 partitions = {
     "novice": np.where(df["prior_highpt"] < 7000, "novice", "experienced"),
     "age": np.where(df["age"] >= 60, "age_60_plus", "under_60"),
-    "peak": np.where(df["PEAKID"] == "EVER", "everest", "other_8000"),
     "cluster": "cluster_" + pd.Series(cluster).astype(str),
 }
 

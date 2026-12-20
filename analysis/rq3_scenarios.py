@@ -15,7 +15,6 @@ SCENARIOS = {
     "S4 oxygen plan": dict(mandates=["o2_plan"]),
     "S5 1:1 staffing": dict(mandates=["staff"]),
     "S6 guides with 8000 m summits": dict(mandates=["guide_8k"]),
-    "S7 cap of 300 members per season": dict(mandates=["uncrowded"], cap=300),
     "S8 age 60+: 8000 m reached": dict(min_h=8000, basis="prior_reach_m", target="age60"),
     "S9a bill for novices only": dict(min_h=7000, basis="prior_np_m", target="novice"),
     "S9b oxygen plan for novices": dict(mandates=["o2_plan"], target="novice"),
@@ -23,13 +22,11 @@ SCENARIOS = {
 }
 
 
-def evaluate(df, a, min_h=0, basis="prior_np_m", mandates=(), cap=None, target=None, p=P_RETURN):
+def evaluate(df, a, min_h=0, basis="prior_np_m", mandates=(), target=None, p=P_RETURN):
     """Expected change in each outcome count, with the standard error carried from the ATUs."""
     in_target = df[target] if target else 1
     excluded = (df[basis] < min_h) * in_target
     gone = excluded * (1 - p)
-    if cap:
-        gone = np.maximum(gone, 1 - cap / df["crowd"])  # permits rationed pro rata in seasons above the cap
     back = (excluded * p).sum()
     exposed = {lever: ((1 - gone) * (1 - df[lever]) * in_target).sum() for lever in mandates}
 

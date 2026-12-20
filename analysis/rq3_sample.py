@@ -19,6 +19,6 @@ everest["age60"] = (everest["age"] >= 60).astype(int)
 everest["fee_usd"] = np.where(everest["nepali"] == 1, 0, np.where(everest["season"] == 1, 15000, 7500))
 
 columns = ["year", "season", "novice", "age60", "prior_np_m", "prior_any_m", "prior_reach_m",
-           "hired_per_member", "crowd", *LEVERS, *OUTCOMES, "death", "fee_usd"]
+           "hired_per_member", *LEVERS, *OUTCOMES, "death", "fee_usd"]
 DASH.mkdir(parents=True, exist_ok=True)
 everest[columns].to_csv(DASH / "everest_attempts_2016_2025.csv", index=False)
