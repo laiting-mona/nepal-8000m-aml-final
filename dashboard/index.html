@@ -71,8 +71,9 @@
     <li>The Himalayan Database covers Nepal and its border peaks only, so experience elsewhere is missed and exclusion is overstated.</li>
     <li>Fees: US$15,000 in spring, 7,500 in autumn; Nepalis pay none.</li>
   </ul>
+  <p>Estimates are fixed; “Used now” marks those the current settings draw on.</p>
   <table id="atable" border="1" cellpadding="4">
-    <thead><tr><th>Parameter</th><th>Value</th><th>SE</th><th>n</th></tr></thead>
+    <thead><tr><th>Parameter</th><th>Value</th><th>SE</th><th>n</th><th>Used now</th></tr></thead>
     <tbody></tbody>
   </table>
   <p>Data: The Himalayan Database. Settings are saved in the URL.</p>
@@ -86,7 +87,7 @@
   const MANDATES = ['o2_plan', 'staff', 'guide_8k'];
   const DEFAULTS = {rule: true, min_h: 7000, basis: 'prior_np_m', p: 0.5, o2_plan: false, staff: false,
                     guide_8k: false, target: ''};
-  let state = {...DEFAULTS}, ROWS = [], A = {}, BASE = null;
+  let state = {...DEFAULTS}, ROWS = [], A = {}, BASE = null, typing = null;
 
   // Expected change in each outcome count under the chosen policy, for return share p.
   function evaluate(q, p) {
@@ -140,7 +141,7 @@
     document.querySelectorAll('#sim [data-param]').forEach((el) => {
       const k = el.dataset.param;
       if (el.type === 'checkbox') el.checked = state[k];
-      else if (el !== document.activeElement) el.value = state[k];
+      else if (el !== typing) el.value = state[k];
       if (k === 'min_h' || k === 'basis') el.disabled = !state.rule;
     });
   }
@@ -165,6 +166,14 @@
     svg.append('circle').attr('cx', x(state.p)).attr('cy', y(evaluate(state, state.p).net)).attr('r', 4);
   }
 
+  // Whether the current settings draw on an assumption.
+  function used(name) {
+    const returners = state.rule && state.p > 0;
+    if (name.startsWith('harm_')) return returners && (name === 'harm_8000') === (state.min_h >= 7500);
+    if (name.startsWith('atu_cred_')) return returners;
+    return MANDATES.some((l) => state[l] && name.startsWith(`atu_${l}_`));
+  }
+
   function render() {
     syncControls();
     const src = {base: BASE, sim: evaluate(state, state.p)};
@@ -172,16 +181,23 @@
       const [s, f] = el.dataset.kpi.split('.');
       el.textContent = fmt(src[s][f], el.dataset.fmt);
     });
+    document.querySelectorAll('#atable tbody tr').forEach((tr) => {
+      tr.lastChild.textContent = used(tr.dataset.name) ? 'yes' : '';
+    });
     drawCurve();
     writeHash();
   }
 
+  // Controls sharing a parameter follow each other; a number field keeps its text until the edit is committed.
   document.querySelectorAll('#sim [data-param]').forEach((el) => {
-    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
-      const k = el.dataset.param;
-      state[k] = el.type === 'checkbox' ? el.checked : typeof DEFAULTS[k] === 'number' ? Number(el.value) : el.value;
+    const k = el.dataset.param;
+    const set = () => {
+      state[k] = el.type === 'checkbox' ? el.checked
+        : typeof DEFAULTS[k] === 'number' ? Math.min(+el.max, Math.max(+el.min, +el.value)) : el.value;
       if (ROWS.length) render();
-    });
+    };
+    el.addEventListener('input', () => { typing = el.type === 'number' ? el : null; set(); typing = null; });
+    el.addEventListener('change', set);
   });
   window.addEventListener('hashchange', () => { state = readHash(); if (ROWS.length) render(); });
   window.addEventListener('resize', () => ROWS.length && drawCurve());
@@ -194,9 +210,9 @@
       BASE = {n: ROWS.length, ...Object.fromEntries(OUTCOMES.map((k) => [k, d3.sum(ROWS, (r) => r[k])]))};
       const body = d3.select('#atable tbody');
       for (const r of assumptions) {
-        const tr = body.append('tr');
+        const tr = body.append('tr').attr('data-name', r.name);
         tr.append('td').text(r.name);
-        for (const v of [d3.format('+.4f')(r.value), r.se == null ? '' : d3.format('.4f')(r.se), d3.format(',')(r.n)])
+        for (const v of [d3.format('+.4f')(r.value), r.se == null ? '' : d3.format('.4f')(r.se), d3.format(',')(r.n), ''])
           tr.append('td').text(v);
       }
       render();

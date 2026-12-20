@@ -6,7 +6,7 @@ Plain HTML and d3 7.9.0; all computation runs in the browser and mirrors `analys
 
 ## Run
 
-- GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`. URL: `https://laiting-mona.github.io/nepal-8000m-aml-final/dashboard/`
+- GitHub Pages: deployed from the `dashboard-static` branch. URL: `https://laiting-mona.github.io/nepal-8000m-aml-final/` (the root `index.html` forwards to `dashboard/`).
 - Locally: `python -m http.server` in this folder, then open `http://localhost:8000/`.
 
 `demo.mp4` is a 45-second walkthrough of the page (captions in Chinese).
