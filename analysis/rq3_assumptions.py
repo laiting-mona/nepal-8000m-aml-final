@@ -2,8 +2,9 @@
 Written to the dashboard data folder."""
 import pandas as pd
 
-from config import DASH, OUT, YEARS
+from config import DASH, OUT, SIM_OUTCOMES, YEARS
 from panel import load_members
+from rq2_learner import best_learner
 
 members = load_members()
 members = members[~members["_person_link_weak"] & members["year"].between(*YEARS)]
@@ -19,7 +20,8 @@ rates = pd.DataFrame([
     for name, climbs in qualifying.items()
 ])
 
-atu = pd.read_csv(OUT / "rq2_ate.csv").query("estimand == 'ATU'")
+atu = pd.read_csv(OUT / "rq2_ate.csv")
+atu = atu[(atu["estimand"] == "ATU") & (atu["learner"] == best_learner()) & atu["outcome"].isin(SIM_OUTCOMES)]
 effects = pd.DataFrame({
     "name": "atu_" + atu["lever"] + "_" + atu["outcome"], "value": atu["estimate"], "se": atu["se"], "n": atu["untreated"],
 })

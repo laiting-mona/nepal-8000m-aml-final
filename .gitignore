@@ -1,2 +1,3 @@
 analysis/output/*.parquet
+analysis/output/nuisance/
 __pycache__/
