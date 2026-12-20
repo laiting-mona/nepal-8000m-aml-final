@@ -3,7 +3,7 @@ Returns Nepal-side non-hired members, one row per expedition membership."""
 import numpy as np
 import pandas as pd
 
-from config import CAP, PANEL
+from config import PANEL
 
 
 def load_members():
@@ -36,7 +36,6 @@ def load_members():
     m["female"] = (m["SEX"] == "F").astype(int)
     m["nepali"] = (m["CITIZEN"] == "Nepal").astype(int)
     m["year"], m["season"] = m["YEAR"], m["SEASON"]
-    m["peak"] = pd.factorize(m["PEAKID"])[0]
     m["region"] = pd.factorize(m["CITIZEN"].where(m["CITIZEN"].isin(top), "Other"))[0]
     m["expedition"] = pd.factorize(m["_EXPKEY"])[0]
     m["cell"] = m.groupby(["PEAKID", "YEAR", "SEASON"]).ngroup()
@@ -58,5 +57,4 @@ def load_members():
     m["hired_per_member"] = m["_team_hired_per_member"]
     m["staff"] = (m["hired_per_member"] >= 1).astype(int)
     m["guide_8k"] = (m["_tm_hired_share_8k_summiter"] >= 0.75).astype(int)
-    m["uncrowded"] = (m["crowd"] <= CAP).astype(int)
     return m

@@ -25,5 +25,5 @@ for outcome in OUTCOMES:
         }))
 
 importance = pd.concat(tables)
-importance["modifiable"] = importance["variable"].isin(LEVERS + ["crowd_log"])
+importance["modifiable"] = importance["variable"].isin(LEVERS)
 importance.to_csv(OUT / "rq1_importance.csv", index=False)

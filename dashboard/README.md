@@ -21,8 +21,8 @@ Plain HTML and d3 7.9.0; all computation runs in the browser and mirrors `analys
 | `novice`, `age60` | Target groups: never above 7,000 m; aged 60 or over |
 | `prior_np_m`, `prior_any_m` | Highest prior summit: Nepal side; any peak in the database (0 = none) |
 | `prior_reach_m` | Highest point reached before this attempt |
-| `hired_per_member`, `crowd` | Hired staff per member; non-hired members on the peak that season |
-| `cred`, `o2_plan`, `staff`, `guide_8k`, `uncrowded` | Lever status (1 = already meets it) |
+| `hired_per_member` | Hired staff per member |
+| `cred`, `o2_plan`, `staff`, `guide_8k` | Lever status (1 = already meets it) |
 | `harm_pre`, `harm_post`, `safe_summit`, `death` | Outcomes |
 | `fee_usd` | Permit fee |
 

@@ -19,8 +19,8 @@ rates = pd.DataFrame([
     for name, climbs in qualifying.items()
 ])
 
-atu = pd.read_csv(OUT / "rq2_ate.csv")
+atu = pd.read_csv(OUT / "rq2_ate.csv").query("estimand == 'ATU'")
 effects = pd.DataFrame({
-    "name": "atu_" + atu["lever"] + "_" + atu["outcome"], "value": atu["atu"], "se": atu["se"], "n": atu["untreated"],
+    "name": "atu_" + atu["lever"] + "_" + atu["outcome"], "value": atu["estimate"], "se": atu["se"], "n": atu["untreated"],
 })
 pd.concat([rates, effects]).to_csv(DASH / "assumptions.csv", index=False)

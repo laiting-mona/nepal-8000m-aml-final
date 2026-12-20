@@ -6,7 +6,7 @@ from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
-from config import CAT, GROUP, HET_LEVERS, OUT, OUTCOMES, SAMPLE, SEED, controls
+from config import CAT_CAUSAL, GROUP, HET_LEVERS, OUT, OUTCOMES, SAMPLE, SEED, controls
 from rq2_learner import best_learner
 
 
@@ -22,7 +22,7 @@ cate = df[["_person_id"]].copy()
 for lever in HET_LEVERS:
     cont, binary = controls(lever)
     learner = best_learner(len(cont), len(binary))
-    X, W = df[cont + binary], df[CAT]
+    X, W = df[cont + binary], df[CAT_CAUSAL]
     XW = pd.concat([X, W], axis=1)
     model_t = tuned(learner, XW, df[lever])
     for outcome in OUTCOMES:

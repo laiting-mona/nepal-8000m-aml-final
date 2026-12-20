@@ -38,7 +38,6 @@
   <p><label><input type="checkbox" data-param="o2_plan"> Expedition plans to climb on oxygen</label></p>
   <p><label><input type="checkbox" data-param="staff"> At least one hired staff per member</label></p>
   <p><label><input type="checkbox" data-param="guide_8k"> Three in four hired staff have summited an 8000 m peak</label></p>
-  <p><label><input type="checkbox" data-param="cap"> Cap of 300 members per season</label></p>
 
   <h2>Who the policy applies to</h2>
   <p><select data-param="target" aria-label="Target group">
@@ -69,7 +68,6 @@
     <li>Harm is death, injury or frostbite. Excluded climbers who do not return take their observed outcomes with them.</li>
     <li>Returners first climb what the rule requires (an 8000 m peak for thresholds of 7,500 m or more) at the harm rates below, then carry the credential effect on Everest.</li>
     <li>A mandate shifts climbers who do not already meet it by the estimated effect on the untreated (ATU). Effects add up across levers.</li>
-    <li>Under the cap, permits are rationed pro rata in seasons above 300 members.</li>
     <li>The Himalayan Database covers Nepal and its border peaks only, so experience elsewhere is missed and exclusion is overstated.</li>
     <li>Fees: US$15,000 in spring, 7,500 in autumn; Nepalis pay none.</li>
   </ul>
@@ -85,23 +83,21 @@
 <script>
 (function () {
   const OUTCOMES = ['harm_pre', 'harm_post', 'safe_summit'];
-  const MANDATES = {o2_plan: 'o2_plan', staff: 'staff', guide_8k: 'guide_8k', cap: 'uncrowded'};
-  const CAP = 300;
+  const MANDATES = ['o2_plan', 'staff', 'guide_8k'];
   const DEFAULTS = {rule: true, min_h: 7000, basis: 'prior_np_m', p: 0.5, o2_plan: false, staff: false,
-                    guide_8k: false, cap: false, target: ''};
+                    guide_8k: false, target: ''};
   let state = {...DEFAULTS}, ROWS = [], A = {}, BASE = null;
 
   // Expected change in each outcome count under the chosen policy, for return share p.
   function evaluate(q, p) {
     const minH = q.rule ? q.min_h : 0;
-    const levers = Object.keys(MANDATES).filter((k) => q[k]).map((k) => MANDATES[k]);
+    const levers = MANDATES.filter((k) => q[k]);
     const observed = {}, exposed = {};
     let gone = 0, back = 0, fees = 0, nExcluded = 0;
     for (const r of ROWS) {
       const target = q.target ? r[q.target] : 1;
       const excluded = (r[q.basis] < minH ? 1 : 0) * target;
-      let g = excluded * (1 - p);
-      if (q.cap) g = Math.max(g, 1 - CAP / r.crowd);
+      const g = excluded * (1 - p);
       gone += g; back += excluded * p; fees += g * r.fee_usd; nExcluded += excluded;
       for (const k of OUTCOMES) observed[k] = (observed[k] || 0) + g * r[k];
       for (const l of levers) exposed[l] = (exposed[l] || 0) + (1 - g) * (1 - r[l]) * target;
