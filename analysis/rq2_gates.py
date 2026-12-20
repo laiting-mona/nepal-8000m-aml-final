@@ -8,7 +8,7 @@ from sklearn.cluster import KMeans
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from config import CAT, GROUP, HET_LEVERS, OUT, OUTCOMES, SAMPLE, SEED, controls
+from config import CAT_CAUSAL, GROUP, HET_LEVERS, OUT, OUTCOMES, SAMPLE, SEED, controls
 from rq2_learner import best_learner
 
 PROFILE = ["age", "female", "prior_exps", "prior_highpt", "team_size_log"]
@@ -29,7 +29,7 @@ for lever in HET_LEVERS:
     cont, binary = controls(lever)
     learner = best_learner(len(cont), len(binary))
     for outcome in OUTCOMES:
-        data = dml.DoubleMLData(df, y_col=outcome, d_cols=lever, x_cols=cont + binary + CAT, cluster_cols=GROUP)
+        data = dml.DoubleMLData(df, y_col=outcome, d_cols=lever, x_cols=cont + binary + CAT_CAUSAL, cluster_cols=GROUP)
         irm = dml.DoubleMLIRM(data, ml_g=clone(learner), ml_m=clone(learner)).fit()
         for labels in partitions.values():
             gate = irm.gate(groups=pd.get_dummies(labels)).summary

@@ -1,4 +1,4 @@
-"""Candidate risk models as scikit-learn pipelines: logistic, lasso, GAM, GLMM and LightGBM.
+"""Candidate risk models as scikit-learn pipelines: logistic, lasso (L1-penalised logistic), GAM, GLMM and LightGBM.
 Inputs are ordered continuous, binary, categorical, so the pipelines also accept the arrays DoubleML and EconML pass."""
 import numpy as np
 import statsmodels.api as sm

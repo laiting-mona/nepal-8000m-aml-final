@@ -19,6 +19,8 @@ GROUP = "expedition"
 CONT = ["age", "year", "prior_exps", "prior_highpt", "team_size_log", "crowd_log"]
 BINARY = ["female", "cred", "o2_plan", "staff", "guide_8k"]
 CAT = ["season", "region"]
+CAT_CAUSAL = CAT + ["agency"]  # RQ2 also conditions on the trekking agency
+MIN_AGENCY = 30  # agencies with fewer sampled clients are pooled
 FEATURE_SETS = {
     "permit": (CONT, BINARY),  # known when the permit is issued
     "full": (CONT + ["wx_precip", "wx_cloud"], BINARY + ["o2_used"]),  # adds what is realised on the mountain
@@ -26,6 +28,7 @@ FEATURE_SETS = {
 
 LEVERS = ["cred", "o2_plan", "staff", "guide_8k"]
 HET_LEVERS = ["o2_plan", "staff"]
+BENCHMARK_LEARNERS = ["gam", "lightgbm"]  # DML learners compared with the selected one
 
 
 def controls(lever):
